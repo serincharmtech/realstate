@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-line; }
+  html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 88px; }
+  body { @apply bg-white text-ink antialiased; }
+  h1, h2, h3, .display {
+    @apply font-display;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  [lang='ne'] { letter-spacing: 0; line-height: 1.5; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 3px solid theme('colors.ink.DEFAULT'); outline-offset: 3px; }
+  .on-ink :focus-visible { outline-color: theme('colors.survey.DEFAULT'); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12; }
+  .h-page { @apply text-[2.4rem] sm:text-5xl lg:text-6xl; }
+  .h-section { @apply text-[1.9rem] sm:text-4xl lg:text-[2.9rem]; }
+  .lead { @apply max-w-[56ch] text-[1.06rem] leading-relaxed text-stone; text-wrap: pretty; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 text-[15px] font-semibold transition-colors duration-200 disabled:opacity-60;
+    min-height: 50px;
+  }
+  .btn-survey { @apply bg-survey text-ink hover:bg-survey-deep; }
+  .btn-ink { @apply bg-ink text-white hover:bg-ink-line; }
+  .btn-line { @apply border border-ink/25 bg-white text-ink hover:border-ink; }
+  .btn-sm { @apply px-4 text-sm; min-height: 40px; }
+  .link { @apply font-semibold underline decoration-ink/30 decoration-2 underline-offset-[6px] hover:decoration-survey-deep; }
+
+  .card { @apply border bg-white; }
+  .field {
+    @apply mt-1.5 h-[50px] w-full rounded-none border border-stone/50 bg-white px-3.5 text-base text-ink placeholder:text-stone/70 focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink;
+  }
+  textarea.field { @apply h-auto py-3; }
+  .label { @apply block text-sm font-semibold text-ink; }
+  .choice {
+    @apply cursor-pointer border border-stone/50 bg-white px-3 py-3 text-center text-sm font-semibold text-ink transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink;
+  }
+  .ok { @apply border-l-0 bg-emerald-50 p-4 text-sm text-emerald-900; }
+  .bad { @apply bg-red-50 p-4 text-sm text-danger; }
+}
+
+@layer utilities {
+  /* Room for the phone action bar so it never covers the footer. */
+  .pb-bar { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) { .pb-bar { padding-bottom: 0; } }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* A plot boundary is staked out around a listing photo on hover. */
+.staked { position: relative; overflow: hidden; }
+.staked::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 3px solid theme('colors.survey.DEFAULT');
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+a:hover .staked::after, a:focus-visible .staked::after { clip-path: inset(0); }
+
+/* Home page: the boundary is drawn once, corner to corner. */
+.parcel { stroke-dasharray: 1; stroke-dashoffset: 0; animation: survey 1.6s 300ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.peg { animation: peg 300ms backwards; }
+@keyframes survey { from { stroke-dashoffset: 1; } }
+@keyframes peg { from { opacity: 0; } }
+
+/* Home search: show the budget list that matches Buy or Rent. */
+.search .rent-only { display: none; }
+.search:has([value='rent']:checked) .rent-only { display: block; }
+.search:has([value='rent']:checked) .sale-only { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parcel, .peg { animation: none; }
+  .staked::after { transition: none; }
+}
